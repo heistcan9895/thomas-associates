@@ -236,76 +236,74 @@
         return _XHR.apply(this, arguments);
       };
 
-      /* 6. Fallback scroll animation for header on file:// */
+      /* 6. Global scroll animation handler for dynamic header theme styling */
       try {
-        if (location.protocol === 'file:') {
-          // Inject custom header transition style for backdrop-filter
-          try {
-            var style = document.createElement('style');
-            style.textContent = 'header, .static-header { transition: background-color 500ms ease, border-color 500ms ease, backdrop-filter 500ms ease, -webkit-backdrop-filter 500ms ease !important; }';
-            (document.head || document.documentElement).appendChild(style);
-          } catch (e) { }
+        // Inject custom header transition style for backdrop-filter
+        try {
+          var style = document.createElement('style');
+          style.textContent = 'header, .static-header { transition: background-color 500ms ease, border-color 500ms ease, backdrop-filter 500ms ease, -webkit-backdrop-filter 500ms ease !important; }';
+          (document.head || document.documentElement).appendChild(style);
+        } catch (e) { }
 
-          var updateHeaderState = function () {
-            var darkSections = document.querySelectorAll('.bg-neutral-950');
-            var isOverDark = false;
-            for (var i = 0; i < darkSections.length; i++) {
-              var rect = darkSections[i].getBoundingClientRect();
-              if (rect.top <= 64 && rect.bottom >= 64) {
-                isOverDark = true;
-                break;
+        var updateHeaderState = function () {
+          var darkSections = document.querySelectorAll('.bg-neutral-950');
+          var isOverDark = false;
+          for (var i = 0; i < darkSections.length; i++) {
+            var rect = darkSections[i].getBoundingClientRect();
+            if (rect.top <= 64 && rect.bottom >= 64) {
+              isOverDark = true;
+              break;
+            }
+          }
+
+          var headers = document.querySelectorAll('header');
+          var isScrolled = window.scrollY > 50;
+          headers.forEach(function (header) {
+            if (isOverDark) {
+              header.classList.remove('border-neutral-200/60');
+              header.classList.add('border-white/10', 'dark-section');
+
+              var logoText = header.querySelector('span');
+              if (logoText) {
+                logoText.classList.remove('text-neutral-900');
+                logoText.classList.add('text-white');
+              }
+              var navLinks = header.querySelectorAll('nav a');
+              navLinks.forEach(function (link) {
+                link.classList.remove('text-neutral-600', 'hover:text-neutral-900');
+                link.classList.add('text-neutral-400', 'hover:text-white');
+              });
+              var cta = header.querySelector('a[href*="contact"]:not(.flex)');
+              if (cta) {
+                cta.classList.remove('text-neutral-900', 'decoration-neutral-300', 'hover:decoration-neutral-900');
+                cta.classList.add('text-white', 'decoration-neutral-600', 'hover:decoration-white');
+              }
+            } else {
+              header.classList.add('border-neutral-200/60');
+              header.classList.remove('border-white/10', 'dark-section');
+
+              var logoText = header.querySelector('span');
+              if (logoText) {
+                logoText.classList.add('text-neutral-900');
+                logoText.classList.remove('text-white');
+              }
+              var navLinks = header.querySelectorAll('nav a');
+              navLinks.forEach(function (link) {
+                link.classList.add('text-neutral-600', 'hover:text-neutral-900');
+                link.classList.remove('text-neutral-400', 'hover:text-white');
+              });
+              var cta = header.querySelector('a[href*="contact"]:not(.flex)');
+              if (cta) {
+                cta.classList.add('text-neutral-900', 'decoration-neutral-300', 'hover:decoration-neutral-900');
+                cta.classList.remove('text-white', 'decoration-neutral-600', 'hover:decoration-white');
               }
             }
+          });
+        };
 
-            var headers = document.querySelectorAll('header');
-            var isScrolled = window.scrollY > 50;
-            headers.forEach(function (header) {
-              if (isOverDark) {
-                header.classList.remove('border-neutral-200/60');
-                header.classList.add('border-white/10', 'dark-section');
-
-                var logoText = header.querySelector('span');
-                if (logoText) {
-                  logoText.classList.remove('text-neutral-900');
-                  logoText.classList.add('text-white');
-                }
-                var navLinks = header.querySelectorAll('nav a');
-                navLinks.forEach(function (link) {
-                  link.classList.remove('text-neutral-600', 'hover:text-neutral-900');
-                  link.classList.add('text-neutral-400', 'hover:text-white');
-                });
-                var cta = header.querySelector('a[href*="contact"]:not(.flex)');
-                if (cta) {
-                  cta.classList.remove('text-neutral-900', 'decoration-neutral-300', 'hover:decoration-neutral-900');
-                  cta.classList.add('text-white', 'decoration-neutral-600', 'hover:decoration-white');
-                }
-              } else {
-                header.classList.add('border-neutral-200/60');
-                header.classList.remove('border-white/10', 'dark-section');
-
-                var logoText = header.querySelector('span');
-                if (logoText) {
-                  logoText.classList.add('text-neutral-900');
-                  logoText.classList.remove('text-white');
-                }
-                var navLinks = header.querySelectorAll('nav a');
-                navLinks.forEach(function (link) {
-                  link.classList.add('text-neutral-600', 'hover:text-neutral-900');
-                  link.classList.remove('text-neutral-400', 'hover:text-white');
-                });
-                var cta = header.querySelector('a[href*="contact"]:not(.flex)');
-                if (cta) {
-                  cta.classList.add('text-neutral-900', 'decoration-neutral-300', 'hover:decoration-neutral-900');
-                  cta.classList.remove('text-white', 'decoration-neutral-600', 'hover:decoration-white');
-                }
-              }
-            });
-          };
-
-          window.addEventListener('scroll', updateHeaderState);
-          document.addEventListener('DOMContentLoaded', updateHeaderState);
-          setInterval(updateHeaderState, 200);
-        }
+        window.addEventListener('scroll', updateHeaderState);
+        document.addEventListener('DOMContentLoaded', updateHeaderState);
+        setInterval(updateHeaderState, 200);
       } catch (e) { }
     })();
   </script>
@@ -1088,96 +1086,96 @@
                       <img alt="Client 1" loading="lazy" width="120" height="48" decoding="async" data-nimg="1"
                         class="max-h-9 w-auto object-contain opacity-50 brightness-0 invert md:max-h-10 md:opacity-40"
                         style="color: transparent"
-                        srcset="./thomas-assets/logos-clients/Client1.png 1x, ./thomas-assets/logos-clients/Client1.png 2x"
-                        src="./thomas-assets/logos-clients/Client1.png" onerror="this.style.display='none';" />
+                        srcset="./thomas-assets/logos-clients/client1.png 1x, ./thomas-assets/logos-clients/client1.png 2x"
+                        src="./thomas-assets/logos-clients/client1.png" onerror="this.style.display='none';" />
                     </div>
                     <div
                       class="flex h-12 w-[130px] shrink-0 items-center justify-center px-5 md:h-14 md:w-[200px] md:px-8">
                       <img alt="Client 2" loading="lazy" width="120" height="48" decoding="async" data-nimg="1"
                         class="max-h-9 w-auto object-contain opacity-50 brightness-0 invert md:max-h-10 md:opacity-40"
                         style="color: transparent"
-                        srcset="./thomas-assets/logos-clients/Client2.png 1x, ./thomas-assets/logos-clients/Client2.png 2x"
-                        src="./thomas-assets/logos-clients/Client2.png" onerror="this.style.display='none';" />
+                        srcset="./thomas-assets/logos-clients/client2.png 1x, ./thomas-assets/logos-clients/client2.png 2x"
+                        src="./thomas-assets/logos-clients/client2.png" onerror="this.style.display='none';" />
                     </div>
                     <div
                       class="flex h-12 w-[130px] shrink-0 items-center justify-center px-5 md:h-14 md:w-[200px] md:px-8">
                       <img alt="Client 3" loading="lazy" width="120" height="48" decoding="async" data-nimg="1"
                         class="max-h-9 w-auto object-contain opacity-50 brightness-0 invert md:max-h-10 md:opacity-40"
                         style="color: transparent"
-                        srcset="./thomas-assets/logos-clients/Client3.png 1x, ./thomas-assets/logos-clients/Client3.png 2x"
-                        src="./thomas-assets/logos-clients/Client3.png" onerror="this.style.display='none';" />
+                        srcset="./thomas-assets/logos-clients/client3.png 1x, ./thomas-assets/logos-clients/client3.png 2x"
+                        src="./thomas-assets/logos-clients/client3.png" onerror="this.style.display='none';" />
                     </div>
                     <div
                       class="flex h-12 w-[130px] shrink-0 items-center justify-center px-5 md:h-14 md:w-[200px] md:px-8">
                       <img alt="Client 4" loading="lazy" width="120" height="48" decoding="async" data-nimg="1"
                         class="max-h-9 w-auto object-contain opacity-50 brightness-0 invert md:max-h-10 md:opacity-40"
                         style="color: transparent"
-                        srcset="./thomas-assets/logos-clients/Client4.png 1x, ./thomas-assets/logos-clients/Client4.png 2x"
-                        src="./thomas-assets/logos-clients/Client4.png" onerror="this.style.display='none';" />
+                        srcset="./thomas-assets/logos-clients/client4.png 1x, ./thomas-assets/logos-clients/client4.png 2x"
+                        src="./thomas-assets/logos-clients/client4.png" onerror="this.style.display='none';" />
                     </div>
                     <div
                       class="flex h-12 w-[130px] shrink-0 items-center justify-center px-5 md:h-14 md:w-[200px] md:px-8">
                       <img alt="Client 5" loading="lazy" width="120" height="48" decoding="async" data-nimg="1"
                         class="max-h-9 w-auto object-contain opacity-50 brightness-0 invert md:max-h-10 md:opacity-40"
                         style="color: transparent"
-                        srcset="./thomas-assets/logos-clients/Client5.png 1x, ./thomas-assets/logos-clients/Client5.png 2x"
-                        src="./thomas-assets/logos-clients/Client5.png" onerror="this.style.display='none';" />
+                        srcset="./thomas-assets/logos-clients/client5.png 1x, ./thomas-assets/logos-clients/client5.png 2x"
+                        src="./thomas-assets/logos-clients/client5.png" onerror="this.style.display='none';" />
                     </div>
                     <div
                       class="flex h-12 w-[130px] shrink-0 items-center justify-center px-5 md:h-14 md:w-[200px] md:px-8">
                       <img alt="Client 6" loading="lazy" width="120" height="48" decoding="async" data-nimg="1"
                         class="max-h-9 w-auto object-contain opacity-50 brightness-0 invert md:max-h-10 md:opacity-40"
                         style="color: transparent"
-                        srcset="./thomas-assets/logos-clients/Client6.png 1x, ./thomas-assets/logos-clients/Client6.png 2x"
-                        src="./thomas-assets/logos-clients/Client6.png" onerror="this.style.display='none';" />
+                        srcset="./thomas-assets/logos-clients/client6.png 1x, ./thomas-assets/logos-clients/client6.png 2x"
+                        src="./thomas-assets/logos-clients/client6.png" onerror="this.style.display='none';" />
                     </div>
                     <div
                       class="flex h-12 w-[130px] shrink-0 items-center justify-center px-5 md:h-14 md:w-[200px] md:px-8">
                       <img alt="Client 1" loading="lazy" width="120" height="48" decoding="async" data-nimg="1"
                         class="max-h-9 w-auto object-contain opacity-50 brightness-0 invert md:max-h-10 md:opacity-40"
                         style="color: transparent"
-                        srcset="./thomas-assets/logos-clients/Client1.png 1x, ./thomas-assets/logos-clients/Client1.png 2x"
-                        src="./thomas-assets/logos-clients/Client1.png" onerror="this.style.display='none';" />
+                        srcset="./thomas-assets/logos-clients/client1.png 1x, ./thomas-assets/logos-clients/client1.png 2x"
+                        src="./thomas-assets/logos-clients/client1.png" onerror="this.style.display='none';" />
                     </div>
                     <div
                       class="flex h-12 w-[130px] shrink-0 items-center justify-center px-5 md:h-14 md:w-[200px] md:px-8">
                       <img alt="Client 2" loading="lazy" width="120" height="48" decoding="async" data-nimg="1"
                         class="max-h-9 w-auto object-contain opacity-50 brightness-0 invert md:max-h-10 md:opacity-40"
                         style="color: transparent"
-                        srcset="./thomas-assets/logos-clients/Client2.png 1x, ./thomas-assets/logos-clients/Client2.png 2x"
-                        src="./thomas-assets/logos-clients/Client2.png" onerror="this.style.display='none';" />
+                        srcset="./thomas-assets/logos-clients/client2.png 1x, ./thomas-assets/logos-clients/client2.png 2x"
+                        src="./thomas-assets/logos-clients/client2.png" onerror="this.style.display='none';" />
                     </div>
                     <div
                       class="flex h-12 w-[130px] shrink-0 items-center justify-center px-5 md:h-14 md:w-[200px] md:px-8">
                       <img alt="Client 3" loading="lazy" width="120" height="48" decoding="async" data-nimg="1"
                         class="max-h-9 w-auto object-contain opacity-50 brightness-0 invert md:max-h-10 md:opacity-40"
                         style="color: transparent"
-                        srcset="./thomas-assets/logos-clients/Client3.png 1x, ./thomas-assets/logos-clients/Client3.png 2x"
-                        src="./thomas-assets/logos-clients/Client3.png" onerror="this.style.display='none';" />
+                        srcset="./thomas-assets/logos-clients/client3.png 1x, ./thomas-assets/logos-clients/client3.png 2x"
+                        src="./thomas-assets/logos-clients/client3.png" onerror="this.style.display='none';" />
                     </div>
                     <div
                       class="flex h-12 w-[130px] shrink-0 items-center justify-center px-5 md:h-14 md:w-[200px] md:px-8">
                       <img alt="Client 4" loading="lazy" width="120" height="48" decoding="async" data-nimg="1"
                         class="max-h-9 w-auto object-contain opacity-50 brightness-0 invert md:max-h-10 md:opacity-40"
                         style="color: transparent"
-                        srcset="./thomas-assets/logos-clients/Client4.png 1x, ./thomas-assets/logos-clients/Client4.png 2x"
-                        src="./thomas-assets/logos-clients/Client4.png" onerror="this.style.display='none';" />
+                        srcset="./thomas-assets/logos-clients/client4.png 1x, ./thomas-assets/logos-clients/client4.png 2x"
+                        src="./thomas-assets/logos-clients/client4.png" onerror="this.style.display='none';" />
                     </div>
                     <div
                       class="flex h-12 w-[130px] shrink-0 items-center justify-center px-5 md:h-14 md:w-[200px] md:px-8">
                       <img alt="Client 5" loading="lazy" width="120" height="48" decoding="async" data-nimg="1"
                         class="max-h-9 w-auto object-contain opacity-50 brightness-0 invert md:max-h-10 md:opacity-40"
                         style="color: transparent"
-                        srcset="./thomas-assets/logos-clients/Client5.png 1x, ./thomas-assets/logos-clients/Client5.png 2x"
-                        src="./thomas-assets/logos-clients/Client5.png" onerror="this.style.display='none';" />
+                        srcset="./thomas-assets/logos-clients/client5.png 1x, ./thomas-assets/logos-clients/client5.png 2x"
+                        src="./thomas-assets/logos-clients/client5.png" onerror="this.style.display='none';" />
                     </div>
                     <div
                       class="flex h-12 w-[130px] shrink-0 items-center justify-center px-5 md:h-14 md:w-[200px] md:px-8">
                       <img alt="Client 6" loading="lazy" width="120" height="48" decoding="async" data-nimg="1"
                         class="max-h-9 w-auto object-contain opacity-50 brightness-0 invert md:max-h-10 md:opacity-40"
                         style="color: transparent"
-                        srcset="./thomas-assets/logos-clients/Client6.png 1x, ./thomas-assets/logos-clients/Client6.png 2x"
-                        src="./thomas-assets/logos-clients/Client6.png" onerror="this.style.display='none';" />
+                        srcset="./thomas-assets/logos-clients/client6.png 1x, ./thomas-assets/logos-clients/client6.png 2x"
+                        src="./thomas-assets/logos-clients/client6.png" onerror="this.style.display='none';" />
                     </div>
                   </div>
                   <div class="flex animate-marquee-reverse">
@@ -1186,96 +1184,96 @@
                       <img alt="Client 7" loading="lazy" width="120" height="48" decoding="async" data-nimg="1"
                         class="max-h-9 w-auto object-contain opacity-50 brightness-0 invert md:max-h-10 md:opacity-40"
                         style="color: transparent"
-                        srcset="./thomas-assets/logos-clients/Client7.png 1x, ./thomas-assets/logos-clients/Client7.png 2x"
-                        src="./thomas-assets/logos-clients/Client7.png" onerror="this.style.display='none';" />
+                        srcset="./thomas-assets/logos-clients/client7.png 1x, ./thomas-assets/logos-clients/client7.png 2x"
+                        src="./thomas-assets/logos-clients/client7.png" onerror="this.style.display='none';" />
                     </div>
                     <div
                       class="flex h-12 w-[130px] shrink-0 items-center justify-center px-5 md:h-14 md:w-[200px] md:px-8">
                       <img alt="Client 8" loading="lazy" width="120" height="48" decoding="async" data-nimg="1"
                         class="max-h-9 w-auto object-contain opacity-50 brightness-0 invert md:max-h-10 md:opacity-40"
                         style="color: transparent"
-                        srcset="./thomas-assets/logos-clients/Client8.png 1x, ./thomas-assets/logos-clients/Client8.png 2x"
-                        src="./thomas-assets/logos-clients/Client8.png" onerror="this.style.display='none';" />
+                        srcset="./thomas-assets/logos-clients/client8.png 1x, ./thomas-assets/logos-clients/client8.png 2x"
+                        src="./thomas-assets/logos-clients/client8.png" onerror="this.style.display='none';" />
                     </div>
                     <div
                       class="flex h-12 w-[130px] shrink-0 items-center justify-center px-5 md:h-14 md:w-[200px] md:px-8">
                       <img alt="Client 9" loading="lazy" width="120" height="48" decoding="async" data-nimg="1"
                         class="max-h-9 w-auto object-contain opacity-50 brightness-0 invert md:max-h-10 md:opacity-40"
                         style="color: transparent"
-                        srcset="./thomas-assets/logos-clients/Client9.png 1x, ./thomas-assets/logos-clients/Client9.png 2x"
-                        src="./thomas-assets/logos-clients/Client9.png" onerror="this.style.display='none';" />
+                        srcset="./thomas-assets/logos-clients/client9.png 1x, ./thomas-assets/logos-clients/client9.png 2x"
+                        src="./thomas-assets/logos-clients/client9.png" onerror="this.style.display='none';" />
                     </div>
                     <div
                       class="flex h-12 w-[130px] shrink-0 items-center justify-center px-5 md:h-14 md:w-[200px] md:px-8">
                       <img alt="Client 10" loading="lazy" width="120" height="48" decoding="async" data-nimg="1"
                         class="max-h-9 w-auto object-contain opacity-50 brightness-0 invert md:max-h-10 md:opacity-40"
                         style="color: transparent"
-                        srcset="./thomas-assets/logos-clients/Client10.png 1x, ./thomas-assets/logos-clients/Client10.png 2x"
-                        src="./thomas-assets/logos-clients/Client10.png" onerror="this.style.display='none';" />
+                        srcset="./thomas-assets/logos-clients/client10.png 1x, ./thomas-assets/logos-clients/client10.png 2x"
+                        src="./thomas-assets/logos-clients/client10.png" onerror="this.style.display='none';" />
                     </div>
                     <div
                       class="flex h-12 w-[130px] shrink-0 items-center justify-center px-5 md:h-14 md:w-[200px] md:px-8">
                       <img alt="Client 11" loading="lazy" width="120" height="48" decoding="async" data-nimg="1"
                         class="max-h-9 w-auto object-contain opacity-50 brightness-0 invert md:max-h-10 md:opacity-40"
                         style="color: transparent"
-                        srcset="./thomas-assets/logos-clients/Client11.png 1x, ./thomas-assets/logos-clients/Client11.png 2x"
-                        src="./thomas-assets/logos-clients/Client11.png" onerror="this.style.display='none';" />
+                        srcset="./thomas-assets/logos-clients/client11.png 1x, ./thomas-assets/logos-clients/client11.png 2x"
+                        src="./thomas-assets/logos-clients/client11.png" onerror="this.style.display='none';" />
                     </div>
                     <div
                       class="flex h-12 w-[130px] shrink-0 items-center justify-center px-5 md:h-14 md:w-[200px] md:px-8">
                       <img alt="Client 12" loading="lazy" width="120" height="48" decoding="async" data-nimg="1"
                         class="max-h-9 w-auto object-contain opacity-50 brightness-0 invert md:max-h-10 md:opacity-40"
                         style="color: transparent"
-                        srcset="./thomas-assets/logos-clients/Client12.png 1x, ./thomas-assets/logos-clients/Client12.png 2x"
-                        src="./thomas-assets/logos-clients/Client12.png" onerror="this.style.display='none';" />
+                        srcset="./thomas-assets/logos-clients/client12.png 1x, ./thomas-assets/logos-clients/client12.png 2x"
+                        src="./thomas-assets/logos-clients/client12.png" onerror="this.style.display='none';" />
                     </div>
                     <div
                       class="flex h-12 w-[130px] shrink-0 items-center justify-center px-5 md:h-14 md:w-[200px] md:px-8">
                       <img alt="Client 7" loading="lazy" width="120" height="48" decoding="async" data-nimg="1"
                         class="max-h-9 w-auto object-contain opacity-50 brightness-0 invert md:max-h-10 md:opacity-40"
                         style="color: transparent"
-                        srcset="./thomas-assets/logos-clients/Client7.png 1x, ./thomas-assets/logos-clients/Client7.png 2x"
-                        src="./thomas-assets/logos-clients/Client7.png" onerror="this.style.display='none';" />
+                        srcset="./thomas-assets/logos-clients/client7.png 1x, ./thomas-assets/logos-clients/client7.png 2x"
+                        src="./thomas-assets/logos-clients/client7.png" onerror="this.style.display='none';" />
                     </div>
                     <div
                       class="flex h-12 w-[130px] shrink-0 items-center justify-center px-5 md:h-14 md:w-[200px] md:px-8">
                       <img alt="Client 8" loading="lazy" width="120" height="48" decoding="async" data-nimg="1"
                         class="max-h-9 w-auto object-contain opacity-50 brightness-0 invert md:max-h-10 md:opacity-40"
                         style="color: transparent"
-                        srcset="./thomas-assets/logos-clients/Client8.png 1x, ./thomas-assets/logos-clients/Client8.png 2x"
-                        src="./thomas-assets/logos-clients/Client8.png" onerror="this.style.display='none';" />
+                        srcset="./thomas-assets/logos-clients/client8.png 1x, ./thomas-assets/logos-clients/client8.png 2x"
+                        src="./thomas-assets/logos-clients/client8.png" onerror="this.style.display='none';" />
                     </div>
                     <div
                       class="flex h-12 w-[130px] shrink-0 items-center justify-center px-5 md:h-14 md:w-[200px] md:px-8">
                       <img alt="Client 9" loading="lazy" width="120" height="48" decoding="async" data-nimg="1"
                         class="max-h-9 w-auto object-contain opacity-50 brightness-0 invert md:max-h-10 md:opacity-40"
                         style="color: transparent"
-                        srcset="./thomas-assets/logos-clients/Client9.png 1x, ./thomas-assets/logos-clients/Client9.png 2x"
-                        src="./thomas-assets/logos-clients/Client9.png" onerror="this.style.display='none';" />
+                        srcset="./thomas-assets/logos-clients/client9.png 1x, ./thomas-assets/logos-clients/client9.png 2x"
+                        src="./thomas-assets/logos-clients/client9.png" onerror="this.style.display='none';" />
                     </div>
                     <div
                       class="flex h-12 w-[130px] shrink-0 items-center justify-center px-5 md:h-14 md:w-[200px] md:px-8">
                       <img alt="Client 10" loading="lazy" width="120" height="48" decoding="async" data-nimg="1"
                         class="max-h-9 w-auto object-contain opacity-50 brightness-0 invert md:max-h-10 md:opacity-40"
                         style="color: transparent"
-                        srcset="./thomas-assets/logos-clients/Client10.png 1x, ./thomas-assets/logos-clients/Client10.png 2x"
-                        src="./thomas-assets/logos-clients/Client10.png" onerror="this.style.display='none';" />
+                        srcset="./thomas-assets/logos-clients/client10.png 1x, ./thomas-assets/logos-clients/client10.png 2x"
+                        src="./thomas-assets/logos-clients/client10.png" onerror="this.style.display='none';" />
                     </div>
                     <div
                       class="flex h-12 w-[130px] shrink-0 items-center justify-center px-5 md:h-14 md:w-[200px] md:px-8">
                       <img alt="Client 11" loading="lazy" width="120" height="48" decoding="async" data-nimg="1"
                         class="max-h-9 w-auto object-contain opacity-50 brightness-0 invert md:max-h-10 md:opacity-40"
                         style="color: transparent"
-                        srcset="./thomas-assets/logos-clients/Client11.png 1x, ./thomas-assets/logos-clients/Client11.png 2x"
-                        src="./thomas-assets/logos-clients/Client11.png" onerror="this.style.display='none';" />
+                        srcset="./thomas-assets/logos-clients/client11.png 1x, ./thomas-assets/logos-clients/client11.png 2x"
+                        src="./thomas-assets/logos-clients/client11.png" onerror="this.style.display='none';" />
                     </div>
                     <div
                       class="flex h-12 w-[130px] shrink-0 items-center justify-center px-5 md:h-14 md:w-[200px] md:px-8">
                       <img alt="Client 12" loading="lazy" width="120" height="48" decoding="async" data-nimg="1"
                         class="max-h-9 w-auto object-contain opacity-50 brightness-0 invert md:max-h-10 md:opacity-40"
                         style="color: transparent"
-                        srcset="./thomas-assets/logos-clients/Client12.png 1x, ./thomas-assets/logos-clients/Client12.png 2x"
-                        src="./thomas-assets/logos-clients/Client12.png" onerror="this.style.display='none';" />
+                        srcset="./thomas-assets/logos-clients/client12.png 1x, ./thomas-assets/logos-clients/client12.png 2x"
+                        src="./thomas-assets/logos-clients/client12.png" onerror="this.style.display='none';" />
                     </div>
                   </div>
                 </div>

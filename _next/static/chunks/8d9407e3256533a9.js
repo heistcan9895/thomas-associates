@@ -273,7 +273,7 @@
         title: "NRI Investment Consulting",
         titleGr: "Global Wealth Advisory",
         desc: "Top-to-bottom sanitization with 174°C steam technology. Every corner, every surface.",
-        image: "/chrisnclean-assets/services/legal-assistance-hero.jpg",
+        image: "/thomas-assets/services/legal-assistance-hero.jpg",
         href: "/services#nri-consulting",
       },
       {
@@ -566,7 +566,7 @@
       n = e.i(35798);
     s.default.registerPlugin(n.ScrollTrigger);
     let l = Array.from({ length: 12 }, (e, t) => ({
-      src: `/chrisnclean-assets/logos-clients/Client${t + 1}.png`,
+      src: `/thomas-assets/logos-clients/client${t + 1}.png`,
       alt: `Client ${t + 1}`,
     }));
     function i() {
@@ -731,7 +731,7 @@
                             className:
                               "relative aspect-[3/4] w-full overflow-hidden",
                             children: (0, t.jsx)(r.default, {
-                              src: "/chrisnclean-assets/our_story_consultant.png",
+                              src: "/thomas-assets/our_story_consultant.png",
                               alt: "Thomas Associates team at work",
                               fill: !0,
                               className: "object-cover",

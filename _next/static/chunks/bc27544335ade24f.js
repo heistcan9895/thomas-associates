@@ -889,7 +889,7 @@
                     "relative aspect-[4/3] w-full overflow-hidden rounded-sm sm:aspect-[16/9] md:aspect-[21/9]",
                   children: [
                     (0, t.jsx)(r.default, {
-                      src: "/chrisnclean-assets/services/commercial-cleaning-hero.jpg",
+                      src: "/thomas-assets/services/commercial-cleaning-hero.jpg",
                       alt: "Consultant discussing blueprints",
                       fill: !0,
                       className: "object-cover",
@@ -972,7 +972,7 @@
                         className:
                           "relative aspect-[4/3] w-full overflow-hidden rounded-sm",
                         children: (0, t.jsx)(r.default, {
-                          src: "/chrisnclean-assets/services/carpet-cleaning-service-2.jpg",
+                          src: "/thomas-assets/services/carpet-cleaning-service-2.jpg",
                           alt: "Luxury bathroom interior",
                           fill: !0,
                           className: "object-cover",

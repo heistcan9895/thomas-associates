@@ -25,7 +25,7 @@
       o = e.i(7721);
     n.default.registerPlugin(i.ScrollTrigger);
     let d = Array.from({ length: 12 }, (e, t) => ({
-      src: `/chrisnclean-assets/logos-clients/Client${t + 1}.png`,
+      src: `/thomas-assets/logos-clients/client${t + 1}.png`,
       alt: `Client ${t + 1}`,
     }));
     function c() {
@@ -150,7 +150,7 @@
                         className:
                           "relative aspect-[4/3] w-full overflow-hidden rounded-sm",
                         children: (0, t.jsx)(r.default, {
-                          src: "/chrisnclean-assets/our_story_consultant.png",
+                          src: "/thomas-assets/our_story_consultant.png",
                           alt: "Thomas Associates team",
                           fill: !0,
                           className: "object-cover",
@@ -745,7 +745,7 @@
                       className:
                         "relative aspect-[3/4] w-full overflow-hidden rounded-sm",
                       children: (0, t.jsx)(r.default, {
-                        src: "/chrisnclean-assets/services/carpet-cleaning-service-2.jpg",
+                        src: "/thomas-assets/services/carpet-cleaning-service-2.jpg",
                         alt: "Modern office discussion",
                         fill: !0,
                         className: "object-cover",
